@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<employees>
+
+    <employee>
+        <id>101</id>
+        <firstname>Rahul</firstname>
+        <lastname>Sharma</lastname>
+        <title>Software Engineer</title>
+        <department>IT</department>
+        <contactno>9876543210</contactno>
+        <email>rahul.sharma@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>102</id>
+        <firstname>Anita</firstname>
+        <lastname>Patel</lastname>
+        <title>HR Manager</title>
+        <department>HR</department>
+        <contactno>9123456780</contactno>
+        <email>anita.patel@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>103</id>
+        <firstname>Vikram</firstname>
+        <lastname>Singh</lastname>
+        <title>Accountant</title>
+        <department>Finance</department>
+        <contactno>9988776655</contactno>
+        <email>vikram.singh@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>104</id>
+        <firstname>Priya</firstname>
+        <lastname>Mehta</lastname>
+        <title>UI Designer</title>
+        <department>IT</department>
+        <contactno>9012345678</contactno>
+        <email>priya.mehta@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>105</id>
+        <firstname>Amit</firstname>
+        <lastname>Verma</lastname>
+        <title>System Analyst</title>
+        <department>IT</department>
+        <contactno>9090909090</contactno>
+        <email>amit.verma@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>106</id>
+        <firstname>Neha</firstname>
+        <lastname>Kapoor</lastname>
+        <title>Recruiter</title>
+        <department>HR</department>
+        <contactno>9345678123</contactno>
+        <email>neha.kapoor@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>107</id>
+        <firstname>Rohan</firstname>
+        <lastname>Desai</lastname>
+        <title>Financial Analyst</title>
+        <department>Finance</department>
+        <contactno>9871234567</contactno>
+        <email>rohan.desai@gmail.com</email>
+    </employee>
+
+    <employee>
+        <id>108</id>
+        <firstname>Sneha</firstname>
+        <lastname>Joshi</lastname>
+        <title>Project Manager</title>
+        <department>IT</department>
+        <contactno>9786543210</contactno>
+        <email>sneha.joshi@gmail.com</email>
+    </employee>
+
+</employees>

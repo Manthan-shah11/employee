@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Employee Management System</h2>
+
+    <div class="controls">
+        <button id="loadBtn">Show Employee Details</button>
+        <input type="text" id="searchInput" placeholder="Search employee...">
+        <select id="departmentFilter">
+            <option value="">All Departments</option>
+            <option value="IT">IT</option>
+            <option value="HR">HR</option>
+            <option value="Finance">Finance</option>
+        </select>
+    </div>
+
+    <div id="employeeData"></div>
+</div>
+
+<!-- Modal -->
+<div id="employeeModal" class="modal">
+    <div class="modal-content">
+        <span class="closeBtn">&times;</span>
+        <div id="cardContent"></div>
+    </div>
+</div>
+
+<script>
+$(function(){
+
+    let employees = [];
+
+    function renderTable(data){
+
+        if(data.length === 0){
+            $("#employeeData").html("<p class='no-data'>No employees found.</p>");
+            return;
+        }
+
+        let output = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Title</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        data.forEach((emp, index) => {
+            output += `
+                <tr class="employeeRow" data-index="${index}">
+                    <td>${emp.id}</td>
+                    <td>${emp.firstname}</td>
+                    <td>${emp.lastname}</td>
+                    <td>${emp.title}</td>
+                    <td>${emp.department}</td>
+                </tr>
+            `;
+        });
+
+        output += "</tbody></table>";
+        $("#employeeData").html(output);
+    }
+
+    function loadEmployees(){
+        $.ajax({
+            url: "employee.xml",
+            type: "GET",
+            dataType: "xml",
+            success: function(xml){
+
+                employees = [];
+
+                $(xml).find("employee").each(function(){
+
+                    employees.push({
+                        id: $(this).find("id").text(),
+                        firstname: $(this).find("firstname").text(),
+                        lastname: $(this).find("lastname").text(),
+                        title: $(this).find("title").text(),
+                        department: $(this).find("department").text(),
+                        contact: $(this).find("contactno").text(),
+                        email: $(this).find("email").text()
+                    });
+
+                });
+
+                renderTable(employees);
+            }
+        });
+    }
+
+    function applyFilters(){
+        let search = $("#searchInput").val().toLowerCase();
+        let dept = $("#departmentFilter").val();
+
+        let filtered = employees.filter(emp =>
+            (
+                emp.firstname.toLowerCase().includes(search) ||
+                emp.lastname.toLowerCase().includes(search) ||
+                emp.title.toLowerCase().includes(search) ||
+                emp.department.toLowerCase().includes(search)
+            )
+            &&
+            (dept === "" || emp.department === dept)
+        );
+
+        renderTable(filtered);
+    }
+
+    $("#loadBtn").click(loadEmployees);
+    $("#searchInput").on("keyup", applyFilters);
+    $("#departmentFilter").on("change", applyFilters);
+
+    $(document).on("click", ".employeeRow", function(){
+
+        let index = $(this).data("index");
+        let emp = employees[index];
+
+        let initials = emp.firstname.charAt(0) + emp.lastname.charAt(0);
+
+        let card = `
+            <div class="employee-card">
+                <div class="avatar">${initials.toUpperCase()}</div>
+                <h3>${emp.firstname} ${emp.lastname}</h3>
+                <p><strong>ID:</strong> ${emp.id}</p>
+                <p><strong>Title:</strong> ${emp.title}</p>
+                <p><strong>Department:</strong> ${emp.department}</p>
+                <p><strong>Contact:</strong> ${emp.contact}</p>
+                <p><strong>Email:</strong> ${emp.email}</p>
+            </div>
+        `;
+
+        $("#cardContent").html(card);
+        $("#employeeModal").fadeIn();
+    });
+
+    $(".closeBtn").click(function(){
+        $("#employeeModal").fadeOut();
+    });
+
+    $(window).click(function(e){
+        if($(e.target).is("#employeeModal")){
+            $("#employeeModal").fadeOut();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
